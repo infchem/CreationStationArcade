@@ -7,16 +7,17 @@ How to setup a Raspberry PI 3:
 3. Clone this repo into a source folder: `git clone https://github.com/kikketer/CreationStationArcade /home/pi/CreationStationArcade-src`
 4. Run initial setup to create the runtime folder and sync files: `bash /home/pi/CreationStationArcade-src/setup.sh`
 5. Install the boot splash screen to hide boot text and show the arcade logo:
+   - `chmod +x /home/pi/CreationStationArcade/install/splash-setup.sh`
    - `sudo /home/pi/CreationStationArcade/install/splash-setup.sh`
    - `sudo reboot`
    - This installs `fbi`, enables the `arcade-splash` systemd service, and patches `/boot/firmware/cmdline.txt` to suppress kernel boot text.
-6. (If you have no HDMI audio in games) Install the HDMI audio fix and reboot:
+7. (If you have no HDMI audio in games) Install the HDMI audio fix and reboot:
    - `sudo /home/pi/CreationStationArcade/install/hdmi-audio-fix.sh`
    - `sudo reboot`
-7. Make another user, this will be the "admin" user for the raspberry pi so you can admin the machine
+8. Make another user, this will be the "admin" user for the raspberry pi so you can admin the machine
    - `sudo adduser admin`
    - `sudo usermod -aG sudo admin`
-8. Create a group that both these users belong to so we can admin the files equally
+9. Create a group that both these users belong to so we can admin the files equally
    - `sudo groupadd arcadeadmin`
    - `sudo usermod -aG arcadeadmin pi`
    - `sudo usermod -aG arcadeadmin admin`
@@ -25,12 +26,16 @@ How to setup a Raspberry PI 3:
    - `sudo find /home/pi -type f -exec chmod 660 {} \;`
    - `echo "umask 002" | sudo tee /etc/profile.d/arcadeadmin.sh`
    - `source /etc/profile.d/arcadeadmin.sh`
-9. Make the /sd/prj folder if you wish to use a custom menu
+11. Make the /sd/prj folder if you wish to use a custom menu
    - `sudo mkdir -p /sd/prj`
    - `sudo chmod +w /sd/prj` (cuz I don't care)
    - The custom menu will list and launch games from this folder
+12. Copy the arcade.cfg to /sd and set group
+   - `sudo cp /home/pi/CreationStationArcade/arcade.cfg /sd`
+   - `sudo chgrp -R arcadeadmin /sd`
 
-10. Set the login for the `pi` user to use the runtime `launcher.sh` instead of bash, this will just force that user to fire up the arcade loop.
+12. Set the login for the `pi` user to use the runtime `launcher.sh` instead of bash, this will just force that user to fire up the arcade loop.
+    - `chmod +x /home/pi/CreationStationArcade/launcher.sh`
     - `sudo usermod -s /home/pi/CreationStationArcade/launcher.sh pi`
 
 ## Folder layout
